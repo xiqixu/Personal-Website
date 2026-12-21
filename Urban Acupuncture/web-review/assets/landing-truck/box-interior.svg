@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440">
+  <defs>
+    <linearGradient id="back" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4a4941"/><stop offset=".27" stop-color="#69675b"/>
+      <stop offset=".78" stop-color="#858171"/><stop offset="1" stop-color="#676454"/>
+    </linearGradient>
+    <pattern id="ribs" width="15" height="150" patternUnits="userSpaceOnUse">
+      <path d="M2 0v150h3V0" fill="#252922" opacity=".22"/>
+      <path d="M5 0v150h2V0" fill="#d1c9b3" opacity=".2"/>
+    </pattern>
+    <linearGradient id="floor" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#48483f"/><stop offset="1" stop-color="#8c846b"/>
+    </linearGradient>
+  </defs>
+  <path d="M312 170h613v144H312z" fill="#514f45"/>
+  <path d="M328 181h581v116H328z" fill="url(#back)"/>
+  <path d="M328 181h581v116H328z" fill="url(#ribs)"/>
+  <path d="m312 170 16 11v116l-16 15z" fill="#5e594c"/>
+  <path d="m925 170-16 11v116l16 15z" fill="#756e5d"/>
+  <path d="M312 170h613l-16 11H328z" fill="#403f37"/>
+  <path d="M328 296h581l16 16H312z" fill="url(#floor)"/>
+  <path d="M328 295h581m-583-111h585" fill="none" stroke="#36392e" stroke-width="1.5"/>
+  <g fill="none" stroke="#a89c82" stroke-width=".85" opacity=".6">
+    <path d="M370 297l-12 15m100-15-7 15m105-15-3 15m100-15 3 15m97-15 7 15m94-15 13 15"/>
+  </g>
+  <g fill="none" stroke="#414339" stroke-width="1.6">
+    <path d="M352 292v-3q3-4 6 0v3zm104 0v-3q3-4 6 0v3zm322 0v-3q3-4 6 0v3zm103 0v-3q3-4 6 0v3z"/>
+  </g>
+</svg>

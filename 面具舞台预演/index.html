@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101111">
+  <title>Mirror Mask — Xerion</title>
+  <link rel="icon" href="../Urban%20Acupuncture/web-review/assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="stage">
+      <img class="poster" src="实时预演.jpg" alt="A silver studded mask inside a cone of floor lights, beneath a suspended cylindrical lighting rig.">
+      <canvas id="scene" aria-label="A silver mask on a stage with moving ceiling and floor lights"></canvas>
+      <header>
+        <span class="signature">Xerion<span>.</span></span>
+        <button data-open="works">Selected works <span>↗</span></button>
+      </header>
+      <button id="mask-entry" aria-label="Explore projects through the mirror mask"><span>View works ↗</span></button>
+      <div class="caption">
+        <div><p>Xiqi Xu</p><h1>Mirror Mask</h1></div>
+        <button data-open="reference">Concept still <span>↗</span></button>
+      </div>
+    </div>
+    <footer aria-label="Stage preview controls">
+      <div class="transport"><button id="play" aria-label="Pause motion"><span></span></button><button id="replay" aria-label="Replay entrance">↺</button></div>
+      <div class="sequence">
+        <label for="timeline"><span id="cue">Crosslight</span><output id="clock" for="timeline">0.0 s</output></label>
+        <input type="range" id="timeline" min="0" max="8" step=".01" value="0" aria-label="Scrub through the entrance lighting">
+      </div>
+      <label class="view-picker"><span>Camera</span><select id="camera-view" aria-label="Camera view">
+        <option value="stage">Stage</option><option value="mask">Mask detail</option>
+        <option value="fixture">Moving head</option><option value="rig">Suspension rig</option>
+        <option value="interior">Mirror interior</option>
+      </select></label>
+    </footer>
+    <p role="status" id="status"></p>
+  </main>
+  <dialog id="reference">
+    <div class="dialog-head"><h2>Material study</h2><button class="close" aria-label="Close material study">Close ×</button></div>
+    <img src="material-study.png" alt="Concept still showing the raised silver studs, diamond facets and stage lighting.">
+  </dialog>
+  <dialog id="works">
+    <div class="dialog-head"><h2>Selected works</h2><button class="close" aria-label="Close selected works">Close ×</button></div>
+    <div class="works-grid">
+      <div class="cover"><img id="cover-image" alt=""></div>
+      <div class="work-list" aria-label="Project covers"></div>
+    </div>
+    <a id="project-entry" href="../Urban%20Acupuncture/web-review/index.html?v=caption#structure">Enter Urban Acupuncture ↗</a>
+  </dialog>
+  <script src="controls.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f1">
+  <meta name="description" content="A folding street pavilion for Central and Sheung Wan in Hong Kong. Explore its structure, the project walk and three ways to use the space.">
+  <title>Urban Acupuncture — Xerion</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=opening-question">
+  <link rel="stylesheet" href="dwelling.css?v=opening-question">
+  <link rel="stylesheet" href="pavilion-orbit.css?v=opening-orbit">
+  <link rel="stylesheet" href="street-installation.css">
+  <link rel="stylesheet" href="walk-functions.css">
+  <link rel="stylesheet" href="atlas.css?v=orange">
+  <script>
+    if(self!==top && new URLSearchParams(location.search).get('embed')==='studio'){
+      document.documentElement.classList.add('in-studio');
+      const size=new URLSearchParams(location.search).get('viewport')?.split('x').map(Number);
+      function readingSize(width,height){
+        if(![width,height].every(n=>Number.isInteger(n)&&n>0&&n<=32768))return;
+        window.studioViewport={width,height};
+        document.documentElement.style.setProperty('--reader-height',height+'px');
+        document.documentElement.style.setProperty('--reader-bar',width<=680?'58px':'69px');
+      }
+      if(size)readingSize(...size);
+      addEventListener('message',event=>{
+        if(event.source!==parent || event.data?.type!=='xerion:viewport')return;
+        if(location.protocol!=='file:' && event.origin!==location.origin)return;
+        readingSize(event.data.width,event.data.height);
+        dispatchEvent(new Event('studio-resize'));
+      });
+      for(const [name,as] of [['manifest.js','script'],['open-00.webp','image']]){
+        const resource=document.createElement('link');
+        resource.rel='preload';
+        resource.as=as;
+        resource.href='assets/pavilion-orbit/'+name+'?v=reader1';
+        document.head.append(resource);
+      }
+    }
+  </script>
+  <script defer src="pavilion-orbit.js?v=reader1"></script>
+  <script defer src="assets/landing-collage/manifest.js?v=hatched-street"></script>
+  <script defer src="assets/landing-pavilion/manifest.js"></script>
+  <script defer src="installation-assembly.js"></script>
+  <script defer src="installation-lamp.js"></script>
+  <script defer src="installation-shipment.js"></script>
+  <script defer src="street-installation.js?v=hatched-street"></script>
+  <script defer src="atlas-base.js"></script>
+  <script defer src="atlas-context.js"></script>
+  <script defer src="atlas-terrain.js"></script>
+  <script defer src="atlas-sites.js"></script>
+  <script defer src="atlas-flow.js"></script>
+  <script defer src="atlas-photos.js"></script>
+  <script defer src="atlas-bridges.js"></script>
+  <script defer src="atlas-relief.js"></script>
+  <script defer src="atlas-heat.js?v=orange"></script>
+  <script defer src="atlas.js?v=orange"></script>
+  <script defer src="walk-functions.js"></script>
+  <script defer src="room-words.js"></script>
+  <script defer src="dwelling.js?v=reader1"></script>
+  <script defer src="dwelling-flow.js"></script>
+  <script>
+    if(document.documentElement.classList.contains('in-studio')){
+      addEventListener('keydown',event=>{
+        if(event.key!=='Escape'||event.defaultPrevented||document.querySelector('dialog[open]'))return;
+        event.preventDefault();
+        parent.postMessage('xerion:close',location.protocol==='file:'?'*':location.origin);
+      });
+    }
+  </script>
+  <style>
+    html.in-studio{scroll-padding-top:0;scroll-behavior:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .in-studio .topbar,.in-studio .skip{display:none}
+    .in-studio .project-chapter{scroll-margin-top:0}
+    .in-studio #pavilion-orbit{padding-top:0;padding-bottom:var(--po-end,3vw)}
+    .in-studio .po-track.po-active{height:calc(var(--po-stage) + var(--po-lead,0px) + var(--po-travel))}
+    .in-studio .dwelling{--dw-nav:0px}
+    .in-studio .installation{--arrival-nav:0px}
+    @media(prefers-reduced-motion:no-preference){
+      .in-studio .dwelling.dw-motion::after{height:clamp(1420px,calc(1.94 * var(--reader-height,100svh)),2200px)}
+      @media(min-width:681px){
+        .in-studio .dwelling.dw-motion::after{display:block}
+        .in-studio .dw-motion .dw-stage{position:sticky;top:0}
+      }
+      @media(min-width:851px){
+        .in-studio .installation{min-height:calc(var(--reader-height,100svh) - var(--reader-bar,69px))}
+        .in-studio .installation-pin{position:sticky;top:0}
+        .in-studio .atlas{min-height:clamp(650px,calc(var(--reader-height,100svh) - 105px),1050px)}
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .in-studio .po-track.po-active{height:auto}
+    }
+    @media(min-width:781px){
+      .in-studio .po-intro h2{font-size:clamp(2.6rem,min(7.35vw,13vh),8rem)}
+    }
+  </style>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to project</a>
+  <button class="skip" type="button" hidden data-motion>Pause background motion</button>
+  <header class="topbar">
+    <div class="shell mast">
+      <a class="signature" href="#main" aria-label="Xerion, project introduction"><img src="assets/mark.svg" width="36" height="36" alt=""><span>Xerion<span class="signature-dot">.</span></span></a>
+      <span class="mast-discipline">Architecture portfolio</span>
+      <nav class="chapter-nav" aria-label="Project chapters">
+        <a href="#structure">Structure</a><a href="#site">Site atlas</a><a href="#use">Functions</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="dwelling" id="introduction" aria-labelledby="project-title">
+      <div class="dw-stage">
+        <div class="dw-art" aria-hidden="true"><img src="assets/dwelling-interior.webp" width="792" height="555" alt="" fetchpriority="high"></div>
+        <canvas class="dw-flow" aria-hidden="true"></canvas>
+        <div class="dw-spread shell">
+          <div class="dw-copy">
+            <h1 id="project-title">Ant<br> dwelling.</h1>
+            <p class="dw-deck">In a subdivided flat, cooking, eating and resting can share a single room.</p>
+          </div>
+          <figure class="dw-plate">
+            <div class="dw-plan">
+              <img src="assets/dwelling-plan.webp" width="1374" height="795" alt="A residential floor plan with yellow walls. Words about housing fill two narrow rooms next to a shared service area.">
+              <div class="dw-words dw-room-a" aria-hidden="true">
+                <span class="dw-small">Minimum area</span>
+                <span class="dw-secondary">Affordability</span>
+                <span class="dw-major">Nano<br>flats</span>
+                <span class="dw-mid">Housing</span>
+                <span class="dw-small">Space per person</span>
+              </div>
+              <div class="dw-words dw-room-b" aria-hidden="true">
+                <span class="dw-small">Housing supply</span>
+                <span class="dw-major">Living<br>space</span>
+                <span class="dw-secondary">Crowding</span>
+                <span class="dw-mid">Density</span>
+                <span class="dw-small">Shared rooms</span>
+              </div>
+            </div>
+          </figure>
+          <aside class="dw-statements" aria-label="Median floor area per person, 2021">
+            <p class="dw-bubble dw-city"><b>16 m²</b><span>per person<br>Hong Kong median</span></p>
+            <p class="dw-bubble dw-flat"><b>6 m²</b><span>per person<br>Subdivided units</span></p>
+          </aside>
+          <p class="dw-bridge">On the walk from Central to <span>Sheung Wan,</span> <span>where can</span> the neighbourhood make room for a pause?</p>
+          <div class="dw-foot">
+            <a href="https://www.census2021.gov.hk/doc/pub/21c-SDUs.pdf#page=47" target="_blank" rel="noreferrer">Hong Kong 2021 Population Census ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="project-chapter" id="structure" aria-label="Structure">
+      <div id="pavilion-orbit"></div>
+      <noscript>
+        <div class="shell structure-text">
+          <header><p class="kicker">Structure</p><h2>A square roof that folds.</h2></header>
+          <div class="still-pair">
+            <figure><img src="assets/pavilion-orbit/open-00.webp" loading="lazy" width="1120" height="794" alt="Timber arms folded around the central mast, seen from above"><figcaption>Folded · Roof plan</figcaption></figure>
+            <figure><img src="assets/pavilion-orbit/mat-48.webp" loading="lazy" width="1120" height="794" alt="The open canopy and lowered bamboo screens above the platform"><figcaption>Open · Eye level</figcaption></figure>
+          </div>
+          <div class="fold-sequence">
+            <article><h3>Open</h3><p>The removable inner beams complete a square grid. Working pins lock the perimeter at its corners, and four radial arms carry the frame back to the central tower.</p></article>
+            <article><h3>Release</h3><p>With the roof supported, the fabric, internal grid and diagonal ties come out. The working locks are released before the arms begin to fold.</p></article>
+            <article><h3>Gather</h3><p>The arms bend at their elbows and the edge hinges rise. The distance between opposite corner axes narrows from 5.40 to 2.98 metres.</p></article>
+          </div>
+        </div>
+      </noscript>
+    </section>
+    <section id="shade" class="installation" aria-labelledby="installation-title">
+      <div class="installation-pin">
+        <div class="installation-spread">
+          <figure class="installation-figure">
+            <svg class="installation-scene" viewBox="0 0 950 800" role="img" aria-labelledby="installation-plate-title installation-plate-desc">
+              <title id="installation-plate-title">Installing a pavilion under a Hong Kong flyover</title>
+              <desc id="installation-plate-desc">A lorry brings the pavilion in parts. Once they are on the ground, a streetlight illuminates the assembly. After the canopy opens, moving the pointer beneath the lamp gently shifts its beam.</desc>
+            </svg>
+          </figure>
+          <div class="installation-copy">
+            <p class="installation-place">Hong Kong <span>/</span> Beneath the flyover</p>
+            <h2 id="installation-title" class="wf-h2">taking<br> place.</h2>
+            <div class="installation-caption">
+              <h3 data-installation-heading>The street</h3>
+              <p data-installation-caption>A ramp rises between the buildings. Beneath the flyover, a pocket at the street edge becomes the site for a folding pavilion.</p>
+            </div>
+            <div class="installation-playback" role="group" aria-label="Animation playback" hidden>
+              <button type="button" data-playback="toggle"><span class="installation-play-icon" aria-hidden="true"></span><span data-playback-label>Pause</span></button>
+              <button type="button" data-playback="replay"><span aria-hidden="true">↺</span> Replay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="shell">A container arrives at the foot of the ramp. The parts are unloaded under a streetlight. The platform is laid, the mast is raised, and four hinged arms are fitted before the canopy opens.</p></noscript>
+    </section>
+    <section class="project-chapter" id="site" aria-label="Site atlas">
+      <div id="walk-showcase"></div>
+      <noscript><div class="plain-fallback"><h2>The walk from Central to Sheung Wan</h2><img src="assets/route.webp" alt="Field map with the walking route traced in yellow"><p>The sitting-out area, green kiosk and footbridge give three glimpses of how street space is shared.</p></div></noscript>
+    </section>
+    <section class="project-chapter" id="use" aria-label="Functions">
+      <div id="function-showcase"></div>
+      <noscript><div class="plain-fallback"><h2>Three ways to use the pavilion</h2><p>Rest on a seat, have lunch at the dining bar, or prepare food at the work counter.</p></div></noscript>
+    </section>
+  </main>
+  <footer class="endbar"><div class="shell end-inner"><p><strong>Urban Acupuncture</strong><span>Central &amp; Sheung Wan, Hong Kong</span></p><button type="button" data-motion hidden>Pause background motion</button><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

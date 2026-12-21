@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xerion — Selected works by Xiqi Xu</title>
+  <meta name="description" content="Six projects by Xiqi Xu. Explore mobile product design, installations, stage studies and an architectural thesis in Wuhan.">
+  <meta name="theme-color" content="#f3f2ed">
+  <link rel="icon" href="../Urban%20Acupuncture/web-review/assets/mark.svg">
+  <link rel="stylesheet" href="./studio.css?v=signal2">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script src="./assets/wide/view.js" defer></script>
+  <script src="./assets/narrow/view.js" defer></script>
+  <script src="./assets/stage/view.js" defer></script>
+  <script src="./assets/stage-tall/view.js" defer></script>
+  <script src="./works.js?v=projection4-tessera-warm" defer></script>
+  <script src="./studio.js?v=reader1" defer></script>
+</head>
+<body>
+  <header>
+    <a class="identity" href="?scene=studio" aria-label="Xiqi Xu, studio home">Xiqi Xu <span>/ Xerion</span></a>
+    <nav class="pages" aria-label="Main">
+      <button id="about-me" aria-haspopup="dialog" aria-controls="about">About me</button>
+      <button id="index" aria-label="Portfolio" aria-haspopup="dialog" aria-controls="catalog">Portfolio</button>
+      <a id="thesis" href="../Life%20Within%20the%20Shell/web/index.html">Thesis ↗</a>
+    </nav>
+  </header>
+  <main id="stage" aria-label="Selected works by Xiqi Xu">
+    <div class="plate" aria-hidden="true">
+      <picture id="poster">
+        <source media="(max-aspect-ratio: 1/1)" srcset="./assets/narrow/poster.webp">
+        <img src="./assets/wide/poster.webp" alt="" fetchpriority="high" draggable="false">
+      </picture>
+      <img id="room" alt="" draggable="false">
+    </div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="interference" aria-hidden="true"><canvas width="0" height="0"></canvas></div>
+    <nav id="targets" aria-label="Project screens"></nav>
+    <div id="lights" role="group" aria-label="Studio lights" hidden></div>
+  </main>
+  <footer>
+    <div class="caption" aria-live="polite" aria-atomic="true">
+      <span class="counter" id="number">01–06</span><h1 id="title">Selected works</h1>
+    </div>
+    <div id="orbit-tools" hidden>
+      <span id="orbit-hint"><span aria-hidden="true">↔</span> Drag to orbit</span>
+      <button id="orbit-home" hidden aria-label="Return to front view" aria-keyshortcuts="Home"><span aria-hidden="true">↶</span> Front view</button>
+    </div>
+    <button id="touch-open" aria-label="Open project" hidden>Open <span class="expanded">project</span> <span aria-hidden="true">↗</span></button>
+    <button id="power" aria-label="Screen power" aria-pressed="true" hidden>
+      <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1.7v9.4M6.8 4.5a8 8 0 1 0 8.4 0"/></svg>
+      <span>Displays — On</span>
+    </button>
+  </footer>
+  <dialog id="about" aria-labelledby="about-heading">
+    <div class="sheet">
+      <div class="dialog-top">
+        <span>About me</span>
+        <button class="exit" aria-label="Close about" data-close>Close <span>×</span></button>
+      </div>
+      <div class="bio">
+        <h2 id="about-heading">Xiqi Xu <span>Xerion</span></h2>
+        <p>I work across spatial and interaction design, installations and physical computing. My projects explore how people share space, from a folding pavilion in Hong Kong to a mobile exchange designed with artists in Tbilisi.</p>
+      </div>
+      <button class="book" aria-label="View portfolio">Portfolio <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+  <dialog id="catalog" aria-labelledby="catalog-heading">
+    <div class="sheet">
+      <div class="dialog-top">
+        <h2 id="catalog-heading">Portfolio</h2>
+        <button class="exit" aria-label="Close index" data-close>Close <span>×</span></button>
+      </div>
+      <div id="entries"></div>
+      <div class="colophon">Xiqi Xu <span>Xerion</span></div>
+    </div>
+  </dialog>
+  <dialog id="project" aria-labelledby="name">
+    <div id="projection">
+      <div class="screen-bar">
+        <span id="screen-title"></span>
+        <button class="exit" aria-label="Return to studio" data-close>Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div id="glass"></div>
+    </div>
+    <div class="viewer">
+      <div class="dialog-top">
+        <button class="back" aria-label="Back to project index">← Portfolio</button>
+        <button class="exit" aria-label="Close project" data-close>Close <span>×</span></button>
+      </div>
+      <div class="detail">
+        <div class="cover"><img alt="" id="cover"></div>
+        <div class="credits">
+          <div id="type"></div>
+          <h2 id="name"></h2>
+          <p id="brief"></p>
+          <a id="enter" hidden></a>
+          <nav id="switcher" aria-label="Browse projects">
+            <button aria-label="Previous project" data-next="-1">←</button>
+            <span class="counter" id="channel"></span>
+            <button aria-label="Next project" data-next="1">→</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <noscript><div class="noscript"><a href="./tessera/index.html">Tessera Nomad ↗</a> · <a href="../Urban%20Acupuncture/web-review/index.html?v=opening-orbit#structure">Urban Acupuncture ↗</a></div></noscript>
+</body>
+</html>

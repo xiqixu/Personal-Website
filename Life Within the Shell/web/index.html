@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Life Within the Shell — Xiqi Xu</title>
+  <meta name="description" content="A makers’ centre in Jiuru, Wuhan. Architecture thesis by Xiqi Xu, 2026. Two digital model studies and four AI-assisted architectural renderings.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="folio/shell.svg">
+  <link rel="stylesheet" href="folio/gallery.css">
+  <script defer src="folio/gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 40 24"><path d="M2 12h35m-10-10 10 10-10 10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M3 3 21 21M3 21 21 3"/></symbol>
+    <symbol id="blocks" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M0 0h6.5v6.5H0zM9.5 0H16v6.5H9.5zM0 9.5h6.5V16H0zM9.5 9.5H16V16H9.5z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+  </svg>
+  <header class="mast">
+    <h1>Life Within the Shell</h1>
+    <p class="where">Makers’ Centre, Wuhan <span>2026</span></p>
+    <a class="author" href="../../%E6%82%AC%E5%B1%8F%E5%B7%A5%E4%BD%9C%E5%AE%A4/index.html#jiuru" aria-label="Xiqi Xu, portfolio">Xiqi Xu<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+    <button id="index" aria-controls="plates" aria-expanded="false"><span>Index</span><svg aria-hidden="true"><use href="#blocks"/></svg></button>
+  </header>
+  <main id="plates" aria-label="Selected views">
+    <div class="row">
+      <figure id="model-front" style="--ratio:2.080624;--plate:plate-1">
+        <a class="photo" href="folio/model-front.webp" aria-label="Enlarge model, street side"><img fetchpriority="high" src="folio/model-front.webp" width="3200" height="1538" alt="A digital scale model of the folded metal façade and glass bridge on a timber base." draggable="false"></a>
+        <figcaption><span>01</span> <span>Model, street side</span></figcaption>
+      </figure>
+      <figure id="jiuru" style="--ratio:0.750000;--plate:plate-2">
+        <a class="photo" href="folio/jiuru.webp" aria-label="Enlarge Jiuru, Wuhan"><img src="folio/jiuru.webp" width="1086" height="1448" alt="The two courtyards of the makers’ centre seen above the tiled roofs of Jiuru." draggable="false"></a>
+        <figcaption><span>02</span> <span>Jiuru</span></figcaption>
+      </figure>
+      <figure id="square" style="--ratio:1.333333;--plate:plate-3">
+        <a class="photo" href="folio/square.webp" aria-label="Enlarge entrance square"><img src="folio/square.webp" width="1448" height="1086" alt="Two triangular wings frame the entrance from the public square." draggable="false"></a>
+        <figcaption><span>03</span> <span>Entrance square</span></figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <figure id="passage" style="--ratio:1.333333;--plate:plate-4">
+        <a class="photo" href="folio/passage.webp" aria-label="Enlarge under the bridge"><img src="folio/passage.webp" width="1448" height="1086" alt="Late light falls across the sloping passage beneath a glazed bridge." draggable="false"></a>
+        <figcaption><span>04</span> <span>Under the bridge</span></figcaption>
+      </figure>
+      <figure id="reading" style="--ratio:1.333333;--plate:plate-5">
+        <a class="photo" href="folio/reading.webp" aria-label="Enlarge reading room"><img src="folio/reading.webp" width="1448" height="1086" alt="Sunlight passes through the perforated screen onto timber reading steps." draggable="false"></a>
+        <figcaption><span>05</span> <span>Reading room</span></figcaption>
+      </figure>
+      <figure id="model-court" style="--ratio:1.039805;--plate:plate-6">
+        <a class="photo" href="folio/model-court.webp" aria-label="Enlarge model, courtyard"><img src="folio/model-court.webp" width="2560" height="2462" alt="An elevated view of the digital scale model showing the two wings and inner court." draggable="false"></a>
+        <figcaption><span>06</span> <span>Model, courtyard</span></figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer class="rail">
+    <p class="caption" aria-live="polite" aria-atomic="true"><span class="count"><b>01</b> <i>/</i> 06</span><span class="name">Model, street side</span></p>
+    <nav class="strip" aria-label="Jump to view"></nav>
+    <div class="controls">
+      <button type="button" data-move="-1" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" data-move="1" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
+  <p class="credit"><span>Digital models, 1:200</span><span>AI-assisted renderings, 02–05</span></p>
+  <dialog id="viewer" aria-label="Enlarged image">
+    <div class="screen"><img alt="" draggable="false"></div>
+    <button type="button" class="exit" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="bar">
+      <span class="position" aria-live="polite"></span>
+      <button type="button" data-move="-1" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" data-move="1" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" id="zoom" aria-label="Zoom in" aria-pressed="false"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
+
